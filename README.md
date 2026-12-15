@@ -106,3 +106,15 @@ Initial Code/
     -   Displays real-time stock prices as they update.
     -   Implements the `StockViewer` interface.
     -   Uses `Logger.logRealtime()` to print the latest stock price.
+
+## Demo UI
+
+A small web view shows live price cards, a line chart, the VIC alerts and the real-time changes. It is a new observer (`StockWebView`) plus a tiny embedded HTTP server (`WebDashboard`, `com.sun.net.httpserver`) that pushes every price update, alert and ticker line to the page with Server-Sent Events. The feed is simulated (random rows from `src/resources/stocks.json`), and the page says so. The console viewers work as before.
+
+```sh
+javac -cp json-20240303.jar -d classes src/main/java/com/myproject/*.java
+java -cp classes:json-20240303.jar -Ddashboard.port=8099 -Dfetch.interval.seconds=3 com.myproject.Main
+# open http://127.0.0.1:8099/  (run from the repo root so demo-ui/ and src/resources are found)
+```
+
+Without `-Ddashboard.port` nothing changes. `-Dfetch.interval.seconds` lowers the fetch schedule from the default 60 s; I used 3 s for the demo so the page fills quickly. In dashboard mode the other stock codes also get the real-time and ticker viewers, so every card updates.

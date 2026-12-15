@@ -34,7 +34,9 @@ public class PriceFetchManager {
     }
 
     public void start() {
-        executor.scheduleAtFixedRate(this::run, 0, 1, TimeUnit.MINUTES); // Run every 1 minute
+        // Default: every 60 s. -Dfetch.interval.seconds=N shortens it (used for the web demo).
+        long seconds = Long.getLong("fetch.interval.seconds", 60L);
+        executor.scheduleAtFixedRate(this::run, 0, seconds, TimeUnit.SECONDS);
     }
 
     public void stop() {

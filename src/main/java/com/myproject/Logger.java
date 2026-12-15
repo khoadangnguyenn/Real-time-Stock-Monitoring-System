@@ -2,6 +2,7 @@ package com.myproject;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import org.json.JSONObject;
 
 public class Logger {
     // Placeholder method for students to implement correct logging logic
@@ -22,6 +23,7 @@ public class Logger {
     // Log real-time price updates
     public static void logRealtime(String stockCode, double price) {
         System.out.println("[REALTIME] Realtime Price Update: " + stockCode + " is now $" + price);
+        WebDashboard.publish("realtime", new JSONObject().put("code", stockCode).put("price", price));
     }
 
     // Log ticker summary
@@ -29,6 +31,8 @@ public class Logger {
         String formattedTime = formatTimestamp(timestamp);
         System.out.printf("[TICKER] Stock: %-5s | High: %8.2f | Low: %8.2f | Open: %8.2f | Close: %8.2f | Volume: %8d | Avg Price: %8.2f | Timestamp: %s%n",
             stockCode, high, low, open, close, volume, avgPrice, formattedTime);
+        WebDashboard.publish("ticker", new JSONObject().put("code", stockCode).put("high", high).put("low", low)
+            .put("open", open).put("close", close).put("volume", volume).put("avg", avgPrice).put("dataTs", timestamp));
     }
     
 
@@ -41,6 +45,7 @@ public class Logger {
     // Log alert when price changes significantly
     public static void logAlert(String stockCode, double price) {
         System.out.println("[ALERT] " + stockCode + " price changed significantly to $" + price);
+        WebDashboard.publish("alert", new JSONObject().put("code", stockCode).put("price", price));
     }
 }
 
