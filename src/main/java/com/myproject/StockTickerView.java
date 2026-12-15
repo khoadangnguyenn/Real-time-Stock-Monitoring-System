@@ -1,12 +1,12 @@
 package com.myproject;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Timer;
 import java.util.TimerTask;
 
 public class StockTickerView implements StockViewer {
-    private final Map<String, StockData> stockDataMap = new HashMap<>();
+    private final Map<String, StockData> stockDataMap = new ConcurrentHashMap<>();
 
     public StockTickerView() {
         Timer timer = new Timer(true);
